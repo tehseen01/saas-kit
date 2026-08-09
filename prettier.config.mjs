@@ -9,10 +9,7 @@ const config = {
   printWidth: 100,
 
   // Order matters: tailwindcss plugin must run last
-  plugins: [
-    "@ianvs/prettier-plugin-sort-imports",
-    "prettier-plugin-tailwindcss",
-  ],
+  plugins: ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
 
   importOrder: [
     "<BUILTIN_MODULES>",
