@@ -6,6 +6,7 @@ export const loginFormSchema = z.object({
     .string({ error: "Password is required" })
     .min(6, { error: "Password must be at least 8 characters" })
     .max(100, { error: "Password must be at most 100 characters" }),
+  rememberMe: z.boolean().optional(),
 });
 
 export const signupFormSchema = z.object({

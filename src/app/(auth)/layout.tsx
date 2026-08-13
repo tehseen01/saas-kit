@@ -1,6 +1,4 @@
-import { Sun } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { AuthLayoutHeader } from "@/features/auth/components";
 
 const AuthLayout = ({ children }: { children: React.ReactNode }) => {
@@ -9,12 +7,8 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
       <AuthLayoutHeader />
       {children}
       <footer className="flex w-full items-center justify-between">
-        <p className="text-muted-foreground text-sm">© 2026 Axilio. All rights reserved.</p>
-        <div>
-          <Button variant="ghost" size="icon">
-            <Sun size={20} />{" "}
-          </Button>
-        </div>
+        <p className="text-muted-foreground text-sm">© 2026 Riazio. All rights reserved.</p>
+        <ThemeToggle />
       </footer>
     </div>
   );

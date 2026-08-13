@@ -9,6 +9,7 @@ import { Controller, useForm } from "react-hook-form";
 import { authClient } from "@/lib/auth-client";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
   InputGroup,
@@ -29,6 +30,7 @@ export const LoginForm = () => {
     defaultValues: {
       email: "",
       password: "",
+      rememberMe: false,
     },
     mode: "all",
   });
@@ -39,6 +41,7 @@ export const LoginForm = () => {
         email: data.email,
         password: data.password,
         callbackURL: "http://localhost:3000/",
+        rememberMe: data.rememberMe,
       });
 
       if (res.error) {
@@ -118,10 +121,24 @@ export const LoginForm = () => {
         )}
       />
       <div className="flex justify-between py-2">
-        <div></div>
+        <Controller
+          name="rememberMe"
+          control={form.control}
+          render={({ field }) => (
+            <Field className="flex items-center gap-2 text-sm" orientation={"horizontal"}>
+              <Checkbox
+                name={field.name}
+                id={field.name}
+                checked={field.value}
+                onCheckedChange={(v) => field.onChange(v)}
+              />
+              <FieldLabel htmlFor={field.name}>Keep me logged in</FieldLabel>
+            </Field>
+          )}
+        />
         <Link
           href={"/forgot-password"}
-          className="text-muted-foreground hover:text-foreground text-sm underline"
+          className="text-muted-foreground hover:text-foreground text-sm whitespace-nowrap underline"
         >
           Forgot Password?
         </Link>

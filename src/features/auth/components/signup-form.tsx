@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeClosed, Lock, Mail, User2 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
@@ -20,9 +19,11 @@ import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 
 import { signupFormSchema, type SignUpFormSchema } from "../lib/schema";
+import { PasswordStrengthIndicator } from "./password-strength-indicator";
 
 export const SignUpForm = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [onPasswordClick, setOnPasswordClick] = useState(false);
 
   const form = useForm<SignUpFormSchema>({
     resolver: zodResolver(signupFormSchema),
@@ -128,6 +129,7 @@ export const SignUpForm = () => {
                 type={showPassword ? "text" : "password"}
                 aria-invalid={fieldState.invalid}
                 placeholder="••••••••••"
+                onClick={() => setOnPasswordClick(true)}
                 {...field}
               />
               <InputGroupAddon>
@@ -143,16 +145,10 @@ export const SignUpForm = () => {
           </Field>
         )}
       />
-      <div className="flex justify-between py-2">
-        <div></div>
-        <Link
-          href={"/forgot-password"}
-          className="text-muted-foreground hover:text-foreground text-sm underline"
-        >
-          Forgot Password?
-        </Link>
-      </div>
-      <div className="flex w-full">
+
+      {onPasswordClick && <PasswordStrengthIndicator name="password" control={form.control} />}
+
+      <div className="flex w-full pt-4">
         <Button
           type="submit"
           disabled={isSubmittingForm}
