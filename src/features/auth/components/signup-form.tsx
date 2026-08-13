@@ -41,7 +41,7 @@ export const SignUpForm = () => {
         name: data.name,
         email: data.email,
         password: data.password,
-        callbackURL: "/",
+        callbackURL: "http://localhost:3000/dashboard",
       });
 
       if (res.error) {

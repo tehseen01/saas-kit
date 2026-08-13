@@ -9,13 +9,13 @@ export const AuthLayoutHeader = () => {
   const pathname = usePathname();
 
   const buttonText = pathname === "/login" ? "Sign Up" : "Sign In";
-  const buttonLink = pathname === "/login" ? "/signup" : "/login";
+  const buttonLink = pathname === "/login" ? "/register" : "/login";
   const buttonDescription =
     pathname === "/login" ? "Don't have an account?" : "Already have an account?";
 
   return (
     <header className="flex w-full items-center justify-between">
-      <h1 className="text-2xl font-bold">Axilio</h1>
+      <h1 className="text-2xl font-bold">riazio</h1>
       <div className="flex items-center gap-3">
         <p className="text-sm">{buttonDescription}</p>
         <Button variant="outline">

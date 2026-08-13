@@ -13,7 +13,7 @@ export default function Home() {
         <Link href="/login" className="text-blue-500 hover:underline">
           Login
         </Link>
-        <Link href="/signup" className="text-blue-500 hover:underline">
+        <Link href="/register" className="text-blue-500 hover:underline">
           Register
         </Link>
       </div>
