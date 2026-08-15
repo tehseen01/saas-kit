@@ -1,18 +1,8 @@
 "use client";
 
 import * as React from "react";
-import {
-  AudioLinesIcon,
-  BotIcon,
-  Command,
-  FrameIcon,
-  GalleryVerticalEndIcon,
-  MapIcon,
-  PieChartIcon,
-  Settings2Icon,
-  TerminalIcon,
-  TerminalSquareIcon,
-} from "lucide-react";
+import Link from "next/link";
+import { Command, GalleryVerticalEndIcon, Home, SettingsIcon, Sparkles } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 
@@ -35,73 +25,46 @@ import { NavUser } from "./nav-user";
 const data = {
   teams: [
     {
-      name: "Acme Inc",
+      name: "Riazio",
       logo: <GalleryVerticalEndIcon />,
-      plan: "Enterprise",
-    },
-    {
-      name: "Acme Corp.",
-      logo: <AudioLinesIcon />,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: <TerminalIcon />,
-      plan: "Free",
+      plan: "SaaS starter kit",
     },
   ],
   navMain: [
     {
       title: "Dashboard",
       url: "/dashboard",
-      icon: <TerminalSquareIcon />,
+      icon: <Home />,
       isActive: true,
     },
     {
       title: "Chat",
       url: "/chat",
-      icon: <BotIcon />,
+      icon: <Sparkles />,
       isActive: true,
     },
     {
       title: "Settings",
       url: "#",
-      icon: <Settings2Icon />,
+      icon: <SettingsIcon />,
       items: [
         {
           title: "General",
-          url: "#",
+          url: "/settings/general",
+        },
+        {
+          title: "Notification",
+          url: "/settings/notifications",
         },
         {
           title: "Team",
-          url: "#",
+          url: "/settings/team",
         },
         {
           title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
+          url: "/settings/billing",
         },
       ],
-    },
-  ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: <FrameIcon />,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: <PieChartIcon />,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: <MapIcon />,
     },
   ],
 };
@@ -152,15 +115,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton
               size="lg"
               render={
-                <a href="#">
+                <Link href="/dashboard">
                   <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                     <Command className="size-4" />
                   </div>
                   <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-medium">Acme Inc</span>
-                    <span className="truncate text-xs">Enterprise</span>
+                    <span className="truncate font-medium">Riazio</span>
+                    <span className="truncate text-xs">SaaS kit</span>
                   </div>
-                </a>
+                </Link>
               }
             ></SidebarMenuButton>
           </SidebarMenuItem>

@@ -6,6 +6,7 @@ import { Eye, EyeClosed, Lock, Mail, User2 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 
 import { authClient } from "@/lib/auth-client";
+import { env } from "@/lib/env";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -36,27 +37,43 @@ export const SignUpForm = () => {
   });
 
   const onSubmit = async (data: SignUpFormSchema) => {
-    try {
-      const res = await authClient.signUp.email({
+    await authClient.signUp.email(
+      {
         name: data.name,
         email: data.email,
         password: data.password,
-        callbackURL: "http://localhost:3000/dashboard",
-      });
+        callbackURL: `${env.NEXT_PUBLIC_APP_URL}/dashboard`,
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.add({
+            type: "success",
+            title: "Verification Email Sent",
+            description: `We sent a link to ${data.user.email}. Please check your inbox.`,
+          });
+        },
 
-      if (res.error) {
-        toast.add({
-          type: "error",
-          description: res.error.message,
-          title: res.error.code ?? res.error.statusText,
-        });
-      } else {
-        toast.add({ type: "success", description: "Sign up successfully!" });
-      }
-    } catch (error) {
-      console.error(error);
-      toast.add({ type: "error", description: "Failed to submit signup form" });
-    }
+        onError: (ctx) => {
+          console.error(ctx.error);
+
+          if (ctx.error.code === "USER_ALREADY_EXISTS") {
+            toast.add({
+              type: "error",
+              title: "Account already exists",
+              description: "An account with this email already exists. Please sign in instead.",
+            });
+
+            return;
+          }
+
+          toast.add({
+            type: "error",
+            title: "Signup failed",
+            description: ctx.error.message ?? "Unable to create your account.",
+          });
+        },
+      },
+    );
   };
 
   const isSubmittingForm = form.formState.isSubmitting;

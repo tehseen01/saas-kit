@@ -7,6 +7,7 @@ import { Eye, EyeClosed, Lock, Mail } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 
 import { authClient } from "@/lib/auth-client";
+import { env } from "@/lib/env";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -40,7 +41,7 @@ export const LoginForm = () => {
       const res = await authClient.signIn.email({
         email: data.email,
         password: data.password,
-        callbackURL: "http://localhost:3000/",
+        callbackURL: `${env.NEXT_PUBLIC_APP_URL}/dashboard`,
         rememberMe: data.rememberMe,
       });
 

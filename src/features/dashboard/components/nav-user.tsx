@@ -1,10 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Session, User } from "better-auth";
 import {
   BadgeCheckIcon,
   BellIcon,
-  ChevronsUpDownIcon,
+  ChevronRight,
   CreditCardIcon,
   LogOutIcon,
   RotateCcw,
@@ -33,18 +34,24 @@ import { toast } from "@/components/ui/toast";
 
 export function NavUser({ user, session }: { user: User | null; session: Session | null }) {
   const { isMobile } = useSidebar();
+  const router = useRouter();
 
   const handleLogout = async () => {
     try {
       if (!session) return;
 
-      const res = await authClient.signOut({
+      await authClient.signOut({
         fetchOptions: {
-          onSuccess: () => {
+          onSuccess: async () => {
+            await authClient.revokeSession({
+              token: session.token,
+            });
+
             toast.add({
               description: "Logout successfully",
               type: "success",
             });
+            router.replace("/login");
           },
           onError: () => {
             toast.add({
@@ -65,8 +72,6 @@ export function NavUser({ user, session }: { user: User | null; session: Session
           },
         },
       });
-
-      console.log(res);
     } catch (error) {
       console.error("Error revoking session:", error);
     }
@@ -91,7 +96,7 @@ export function NavUser({ user, session }: { user: User | null; session: Session
               <span className="truncate font-medium">{user.name}</span>
               <span className="truncate text-xs">{user.email}</span>
             </div>
-            <ChevronsUpDownIcon className="ms-auto size-4" />
+            <ChevronRight className="ms-auto size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-fit"
