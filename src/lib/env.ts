@@ -9,7 +9,7 @@ export const env = createEnv({
     GOOGLE_CLIENT_ID: z.string().min(1),
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     SMTP_HOST: z.string().min(1),
-    SMTP_PORT: z.string(),
+    SMTP_PORT: z.coerce.number(),
     SMTP_USER: z.email(),
     SMTP_PASSWORD: z.string().min(1),
   },

@@ -4,8 +4,8 @@ const SignUpPage = () => {
   return (
     <main className="mx-auto flex w-full max-w-sm flex-col gap-4">
       <div className="flex flex-col items-center justify-center pb-2">
-        <h2 className="text-2xl font-semibold">Create a new account</h2>
-        <p className="text-muted-foreground text-sm">Enter your details to register.</p>
+        <h2 className="text-2xl font-semibold">Create an account</h2>
+        <p className="text-muted-foreground text-sm">Enter your details below to get started.</p>
       </div>
 
       <SocialLoginButton />

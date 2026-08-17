@@ -4,10 +4,8 @@ const LoginPage = () => {
   return (
     <main className="mx-auto flex w-full max-w-sm flex-col gap-4">
       <div className="flex flex-col items-center justify-center pb-2">
-        <h2 className="text-2xl font-semibold">Login to your account.</h2>
-        <p className="text-muted-foreground text-sm">
-          Enter your credentials to access your account.
-        </p>
+        <h2 className="text-2xl font-semibold">Welcome back</h2>
+        <p className="text-muted-foreground text-sm">Enter your email and password to log in.</p>
       </div>
 
       <SocialLoginButton />

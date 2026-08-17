@@ -26,6 +26,7 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/no-explicit-any": "warn",
       "react-hooks/exhaustive-deps": "warn",
       "no-console": ["warn", { allow: ["warn", "error"] }],
+      "react/no-unescaped-entities": "off",
       "prefer-const": "error",
     },
   },
